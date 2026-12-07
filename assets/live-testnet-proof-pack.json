@@ -1,0 +1,265 @@
+{
+  "packVersion": "concordium-didis-proof-pack/v1",
+  "createdAt": "2026-12-03T12:51:31.174Z",
+  "jcsProfile": "rfc8785-binary64-v1",
+  "offlineDisclaimer": "Offline Audit Proof Pack verifies deterministic RFC 8785 JCS SHA-256 digests and embedded snapshot consistency at bundle creation time without network calls; it does not prove live post-capture DID rotation, GLEIF status transitions, or on-chain state mutations.",
+  "historicalReplayDisclaimer": "Historical replay verifies archived cryptographic bytes at capturedAt only; it does not establish current live DID control, current GLEIF registration status, current on-chain CIS-8004 status, or execution authorization.",
+  "receipt": {
+    "receiptVersion": "concordium-didis-receipt/v1",
+    "evaluationMode": "LIVE_CURRENT_TIME",
+    "evaluatedAt": "2026-12-03T12:51:31.174Z",
+    "capturedAt": null,
+    "replayDisclaimer": null,
+    "verdict": "PASS",
+    "planes": {
+      "concordium": {
+        "status": "PASS",
+        "networkCaip2": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+        "cis8004Contract": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+        "tokenAddress": "JyP9VfJwtqNA1veCzAQ9N",
+        "tokenId": 1630,
+        "onChainStatus": "Active",
+        "ownerAccount": "4WKTmS9fv9saJph4QCAJdJDuaA2Uz172vfJDpASeHaRvL6Z89F",
+        "agentUri": "https://concordium.did.is/.well-known/agent-card.json",
+        "onChainMetadataHashHex": "eb007e4f6f694a3f1427ed86fe55611db62d02c47bdb36d84d5851b6c32dd97e",
+        "servedCardSha256Hex": "eb007e4f6f694a3f1427ed86fe55611db62d02c47bdb36d84d5851b6c32dd97e",
+        "badgeExtensionConformant": true,
+        "legacyEmbeddingWarning": false,
+        "checks": {
+          "onChainAgentFound": true,
+          "statusActive": true,
+          "cardFetched": true,
+          "hashMatchesOnChain": true,
+          "badgeExtensionValid": true,
+          "ownerMatches": true,
+          "caipConsistent": true
+        },
+        "issues": []
+      },
+      "organizationLei": {
+        "status": "PASS",
+        "subjectDid": "did:key:z6MktF3QBJd2CAyqYVs1nHD8aZTW9BCW3JqyP2teFiRZSRx1",
+        "expectedLei": "506700GE1G29325QX363",
+        "policyStatus": "PASS",
+        "issuerAnchor": "X509_CERTIFICATE",
+        "issuerTrustResult": "CALLER_ANCHORED",
+        "carrier": "ISO_17442_2_EXTENSION",
+        "organizationStatus": "CONFIRMED",
+        "gleifSnapshotStatus": "MATCHED",
+        "entityStatus": "ACTIVE",
+        "registrationStatus": "ISSUED",
+        "sourceAsOf": "2026-11-16T16:00:00Z",
+        "leafCertSha256": "7444e78673567210eef16bb0a6e0dddf4571532c1c3b029989ddce3cd8200473",
+        "detail": "LEI 506700GE1G29325QX363 verified via caller-anchored X.509 certificate (ISO_17442_2_EXTENSION) and matched ACTIVE/ISSUED record 'Global Legal Entity Identifier Foundation' in local GLEIF snapshot (as of 2026-11-16T16:00:00Z)"
+      },
+      "executionGuard": {
+        "status": "PASS",
+        "operatorRootDid": "did:key:z6Mkh7PwXqSxBFr9DMjGSu2M1865f7HDCMoio61DTRhQhrkr",
+        "tool": "treasury_quote_fx",
+        "capability": "treasury:quote_fx",
+        "pinnedDefinitionSha256": "999c84eb462993ec715686cc09345846c4759f35d1b90334948ff1a45fa90683",
+        "observedDefinitionSha256": "999c84eb462993ec715686cc09345846c4759f35d1b90334948ff1a45fa90683",
+        "approvalDeadline": "2026-12-03T13:06:25.092Z",
+        "delegationDecision": "ALLOW",
+        "detail": "Pinned tool 'treasury_quote_fx' (treasury:quote_fx) verified against RFC 8785 JCS SHA-256 and operator root 'did:key:z6Mkh7PwXqSxBFr9DMjGSu2M1865f7HDCMoio61DTRhQhrkr'."
+      }
+    },
+    "killSwitch": null,
+    "paymentGate": {
+      "payToVerifyEnforced": false,
+      "x402Challenged": true,
+      "paymentFlow": "authorization",
+      "scheme": "exact",
+      "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+      "asset": "CCD",
+      "amount": "100000",
+      "feePayer": "4WKTmS9fv9saJph4QCAJdJDuaA2Uz172vfJDpASeHaRvL6Z89F",
+      "settled": true,
+      "payer": "3CcqsHGej1ugytENSVQ5dVfmjxgavn97KjGwesdNg7S8Ci4hCC",
+      "transactionHash": "c3753b99501574d5b970405ab7dd8c9d8bd89c570175d234fa9c0b506d031bb1"
+    },
+    "execution": {
+      "attempted": true,
+      "completed": true,
+      "handlerExecutions": 1
+    },
+    "limitations": [
+      "Pre-execution check and x402 settlement do not verify off-chain business performance after response delivery.",
+      "Organization LEI validation relies on operator-configured X.509 roots and the dated GLEIF Golden Copy snapshot; EU QTSP trusted lists are not checked.",
+      "CIS-8004, CIS-8, did:ccd, and x402 are ecosystem/draft specifications, not published ISO/W3C recommendations."
+    ],
+    "jcsProfile": "rfc8785-binary64-v1",
+    "receiptSha256": "49db71f6e6ed0f62544d50cc1b5f7e915dc80944c640ed81298bedd515a73d8c"
+  },
+  "artifacts": {
+    "agentCard": {
+      "rawUtf8": "{\n  \"name\": \"DID.is Institutional FX Counterparty Agent\",\n  \"description\": \"Concordium CIS-8004 + DID.is X.509 LEI & RFC 8785 JCS verified institutional agent.\",\n  \"url\": \"https://concordium.did.is/v1/agent/invoke\",\n  \"version\": \"0.1.0\",\n  \"defaultInputModes\": [\n    \"application/json\"\n  ],\n  \"defaultOutputModes\": [\n    \"application/json\"\n  ],\n  \"authentication\": {\n    \"schemes\": [\n      \"x402\"\n    ]\n  },\n  \"skills\": [\n    {\n      \"id\": \"treasury_quote_fx\",\n      \"name\": \"Institutional FX Indicative Quote\",\n      \"description\": \"Return deterministic institutional FX quote under verified LEI counterparty.\",\n      \"tags\": [\n        \"fx\",\n        \"lei\",\n        \"concordium\",\n        \"x402\"\n      ]\n    }\n  ],\n  \"capabilities\": {\n    \"streaming\": false,\n    \"pushNotifications\": false,\n    \"extensions\": [\n      {\n        \"uri\": \"https://docs.concordium.com/a2a-extensions/concordium-badge/v1\",\n        \"description\": \"Verified by Concordium badge — on-chain agent registration in a CIS-8004 registry\",\n        \"required\": true,\n        \"params\": {\n          \"tokenAddress\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9VfJwtqNA1veCzAQ9N\",\n          \"owner\": {\n            \"account\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:4WKTmS9fv9saJph4QCAJdJDuaA2Uz172vfJDpASeHaRvL6Z89F\"\n          },\n          \"agentWallet\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:3KXsCtx2BeDgox9toTqGZc46NZ5ks4nRc3Apmgp8nBZshPCqBw\",\n          \"subjectDid\": \"did:key:z6MktF3QBJd2CAyqYVs1nHD8aZTW9BCW3JqyP2teFiRZSRx1\",\n          \"contracts\": {\n            \"cis8004\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\",\n            \"cis8\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0\"\n          },\n          \"verify\": \"Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.\",\n          \"verification\": {\n            \"service\": \"Concordium Agent Registry\",\n            \"verifyUrl\": \"https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9VfJwtqNA1veCzAQ9N?network=testnet\",\n            \"mcp\": \"https://agent-registry-mcp.concordium.com/mcp\",\n            \"docs\": \"https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html\"\n          }\n        }\n      }\n    ]\n  },\n  \"provider\": {\n    \"organization\": \"DID.is Institutional Verification Adapter\",\n    \"url\": \"https://did.is\"\n  },\n  \"registrations\": [\n    {\n      \"agentId\": 1630,\n      \"agentRegistry\": \"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0\"\n    }\n  ]\n}",
+      "parsedJson": {
+        "name": "DID.is Institutional FX Counterparty Agent",
+        "description": "Concordium CIS-8004 + DID.is X.509 LEI & RFC 8785 JCS verified institutional agent.",
+        "url": "https://concordium.did.is/v1/agent/invoke",
+        "version": "0.1.0",
+        "defaultInputModes": [
+          "application/json"
+        ],
+        "defaultOutputModes": [
+          "application/json"
+        ],
+        "authentication": {
+          "schemes": [
+            "x402"
+          ]
+        },
+        "skills": [
+          {
+            "id": "treasury_quote_fx",
+            "name": "Institutional FX Indicative Quote",
+            "description": "Return deterministic institutional FX quote under verified LEI counterparty.",
+            "tags": [
+              "fx",
+              "lei",
+              "concordium",
+              "x402"
+            ]
+          }
+        ],
+        "capabilities": {
+          "streaming": false,
+          "pushNotifications": false,
+          "extensions": [
+            {
+              "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+              "description": "Verified by Concordium badge — on-chain agent registration in a CIS-8004 registry",
+              "required": true,
+              "params": {
+                "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9VfJwtqNA1veCzAQ9N",
+                "owner": {
+                  "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4WKTmS9fv9saJph4QCAJdJDuaA2Uz172vfJDpASeHaRvL6Z89F"
+                },
+                "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3KXsCtx2BeDgox9toTqGZc46NZ5ks4nRc3Apmgp8nBZshPCqBw",
+                "subjectDid": "did:key:z6MktF3QBJd2CAyqYVs1nHD8aZTW9BCW3JqyP2teFiRZSRx1",
+                "contracts": {
+                  "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+                  "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+                },
+                "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+                "verification": {
+                  "service": "Concordium Agent Registry",
+                  "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9VfJwtqNA1veCzAQ9N?network=testnet",
+                  "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+                  "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+                }
+              }
+            }
+          ]
+        },
+        "provider": {
+          "organization": "DID.is Institutional Verification Adapter",
+          "url": "https://did.is"
+        },
+        "registrations": [
+          {
+            "agentId": 1630,
+            "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+          }
+        ]
+      },
+      "rawSha256": "eb007e4f6f694a3f1427ed86fe55611db62d02c47bdb36d84d5851b6c32dd97e",
+      "jcsSha256": "1ea98dae19c78c9509d28b56dde4ae052c787e89936e587391dae1eaf3113615"
+    },
+    "chainRegistrySnapshot": {
+      "networkCaip2": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+      "cis8004Contract": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+      "tokenAddress": "JyP9VfJwtqNA1veCzAQ9N",
+      "ownerAccount": "4WKTmS9fv9saJph4QCAJdJDuaA2Uz172vfJDpASeHaRvL6Z89F",
+      "onChainStatus": "Active",
+      "onChainMetadataHashHex": "eb007e4f6f694a3f1427ed86fe55611db62d02c47bdb36d84d5851b6c32dd97e",
+      "rawCheckBadgeResponse": {
+        "token_id": 1630,
+        "token_address": "JyP9VfJwtqNA1veCzAQ9N",
+        "agent_uri": "https://concordium.did.is/.well-known/agent-card.json",
+        "http_status": 200,
+        "card_sha256": "eb007e4f6f694a3f1427ed86fe55611db62d02c47bdb36d84d5851b6c32dd97e",
+        "on_chain": {
+          "owner_account": "4WKTmS9fv9saJph4QCAJdJDuaA2Uz172vfJDpASeHaRvL6Z89F",
+          "status": "Active",
+          "agent_uri": "https://concordium.did.is/.well-known/agent-card.json",
+          "metadata_hash_hex": "eb007e4f6f694a3f1427ed86fe55611db62d02c47bdb36d84d5851b6c32dd97e"
+        },
+        "checks": {
+          "on_chain_agent_found": true,
+          "status_active": true,
+          "has_agent_uri": true,
+          "card_fetched": true,
+          "hash_matches_on_chain": true,
+          "badge_present": true,
+          "badge_embedding": "extension",
+          "badge_well_formed": true,
+          "token_address_matches": true,
+          "owner_matches": true,
+          "contracts_match": true,
+          "verify_present": true,
+          "extension_conformant": true,
+          "verification_present": true
+        },
+        "badge_valid": true,
+        "issues": [],
+        "network": "testnet",
+        "expected": {
+          "chain": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+          "contracts": {
+            "cis8004": "12802,0",
+            "cis8": "12801,0"
+          }
+        }
+      },
+      "jcsSha256": "baddf03b95e342fb922a9e6b8972980b569b4301f1f5f3eba1b74fbac62c09d1"
+    },
+    "didDocument": null,
+    "bidirectionalBinding": null,
+    "killSwitchState": null,
+    "killSwitchSnapshot": {
+      "activeKillCount": 0,
+      "states": [],
+      "emittedWebhooks": []
+    },
+    "latestKillSwitchWebhook": null,
+    "spendDecision": null,
+    "toolDefinition": {
+      "tool": "treasury_quote_fx",
+      "capability": "treasury:quote_fx",
+      "definition": {
+        "name": "treasury_quote_fx",
+        "description": "Return deterministic institutional FX quote under verified LEI counterparty.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pair",
+            "notionalUsd"
+          ],
+          "properties": {
+            "pair": {
+              "type": "string"
+            },
+            "notionalUsd": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "jcsSha256": "999c84eb462993ec715686cc09345846c4759f35d1b90334948ff1a45fa90683"
+    },
+    "settlement": {
+      "settled": true,
+      "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+      "asset": "CCD",
+      "amountAtomic": "100000",
+      "payer": "3CcqsHGej1ugytENSVQ5dVfmjxgavn97KjGwesdNg7S8Ci4hCC",
+      "payTo": "3KXsCtx2BeDgox9toTqGZc46NZ5ks4nRc3Apmgp8nBZshPCqBw",
+      "feePayer": "4WKTmS9fv9saJph4QCAJdJDuaA2Uz172vfJDpASeHaRvL6Z89F",
+      "transactionHash": "c3753b99501574d5b970405ab7dd8c9d8bd89c570175d234fa9c0b506d031bb1"
+    }
+  },
+  "bundleSha256": "4c4b5f3fa3b7c4cfa1c9c341c4335f4039e6da1f1762c4be066d2f6372e05405"
+}

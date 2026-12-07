@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 880" width="820" height="880" role="img" aria-label="How the Concordium x DID.is Trusted Agent Gateway Works">
+  <style>
+    .bg { fill: #f6f5f1; }
+    .card { stroke-width: 2; rx: 12; ry: 12; }
+    .caller { fill: #e0f2fe; stroke: #0284c7; }
+    .gate { fill: #eef2ff; stroke: #4338ca; }
+    .block { fill: #fee2e2; stroke: #dc2626; }
+    .settle { fill: #fef3c7; stroke: #d97706; }
+    .run { fill: #dcfce7; stroke: #16a34a; }
+    .audit { fill: #ccfbf1; stroke: #0d9488; }
+    .edge { stroke: #475569; stroke-width: 2.5; fill: none; }
+    .edge-fail { stroke: #dc2626; stroke-width: 2.5; stroke-dasharray: 7 5; fill: none; }
+    .edge-pass { stroke: #16a34a; stroke-width: 2.8; fill: none; }
+    .pill-pass { fill: #16a34a; rx: 6; ry: 6; }
+    .pill-fail { fill: #dc2626; rx: 6; ry: 6; }
+    .pill-text { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; letter-spacing: 0.04em; }
+    .main-title { font: 750 24px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+    .main-sub { font: 600 14.5px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #475569; }
+    .step-tag { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; letter-spacing: 0.08em; }
+    .box-title { font: 700 19px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+    .body { font: 500 15px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #1e293b; }
+    .mono-note { font: 600 13.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f141b; }
+      .caller { fill: #0c2d48; stroke: #38bdf8; }
+      .gate { fill: #1e1b4b; stroke: #818cf8; }
+      .block { fill: #450a0a; stroke: #f87171; }
+      .settle { fill: #451a03; stroke: #fbbf24; }
+      .run { fill: #052e16; stroke: #4ade80; }
+      .audit { fill: #042f2e; stroke: #2dd4bf; }
+      .edge { stroke: #94a3b8; }
+      .edge-fail { stroke: #f87171; }
+      .edge-pass { stroke: #4ade80; }
+      .main-title { fill: #f8fafc; }
+      .main-sub { fill: #cbd5e1; }
+      .step-tag { fill: #cbd5e1; }
+      .box-title { fill: #f8fafc; }
+      .body { fill: #e2e8f0; }
+      .mono-note { fill: #cbd5e1; }
+    }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arrow-pass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="820" height="880" rx="14" />
+
+  <!-- Header -->
+  <text class="main-title" x="36" y="46">How It Works: Verify First, Pay Second, Prove Offline</text>
+  <text class="main-sub" x="36" y="72">No money moves and no AI tool runs unless identity, legal entity, and approval all PASS.</text>
+
+  <!-- Connectors (drawn behind cards) -->
+  <path class="edge" d="M 410 214 L 410 250" marker-end="url(#arrow)" />
+  <path class="edge-pass" d="M 235 448 L 235 516" marker-end="url(#arrow-pass)" />
+  <path class="edge-fail" d="M 625 448 L 625 516" marker-end="url(#arrow-fail)" />
+  <path class="edge-pass" d="M 235 660 L 235 710" marker-end="url(#arrow-pass)" />
+  <path class="edge" d="M 434 780 L 478 780" marker-end="url(#arrow)" />
+
+  <!-- STEP 1: Caller & Buyer Guard -->
+  <rect class="card caller" x="36" y="96" width="748" height="118" />
+  <text class="step-tag" x="62" y="124">STEP 1 · BUYER AGENT &amp; HUMAN OPERATOR</text>
+  <text class="box-title" x="62" y="152">Human Grants a Time-Limited Lease + Spend Cap</text>
+  <text class="body" x="62" y="178">• Operator approves exact tool scope (e.g. FX Quote for 3 minutes) + X.509 company LEI</text>
+  <text class="body" x="62" y="200">• Buyer wallet sets strict CCD / USDR / EURR per-tx &amp; 24h limits before signing anything</text>
+
+  <!-- STEP 2: Pre-Payment Trust Gate -->
+  <rect class="card gate" x="36" y="250" width="748" height="198" />
+  <text class="step-tag" x="62" y="278">STEP 2 · GATEWAY PRE-PAYMENT CHECKS (FREE — NO PAYWALL)</text>
+  <text class="box-title" x="62" y="306">5 Independent Security Checks Run Before Payment</text>
+  <text class="body" x="62" y="334">1. Emergency Kill-Switch &amp; Mutual DID ↔ Concordium Wallet Binding</text>
+  <text class="body" x="62" y="358">2. Plane C (On-Chain): Concordium CIS-8004 agent token is Active &amp; card hash matches</text>
+  <text class="body" x="62" y="382">3. Plane L (Legal Entity): Company LEI certificate is trusted &amp; ACTIVE in GLEIF</text>
+  <text class="body" x="62" y="406">4. Plane G (Tool Guard): Tool schema is untampered &amp; human lease has not expired</text>
+  <text class="mono-note" x="62" y="432">Result: Signed-hash RFC 8785 Audit Receipt (PASS / FAIL / INDETERMINATE)</text>
+
+  <!-- Branch Pills -->
+  <rect class="pill-pass" x="173" y="466" width="124" height="28" />
+  <text class="pill-text" x="193" y="485">ALL PASS ✓</text>
+
+  <rect class="pill-fail" x="550" y="466" width="150" height="28" />
+  <text class="pill-text" x="565" y="485">ANY CHECK FAILS</text>
+
+  <!-- STEP 3A (Left): x402 Settlement -->
+  <rect class="card settle" x="36" y="516" width="398" height="144" />
+  <text class="step-tag" x="60" y="544">STEP 3A · CONCORDIUM x402 PAYMENT</text>
+  <text class="box-title" x="60" y="572">Co-Sign &amp; Settle on Chain</text>
+  <text class="body" x="60" y="598">• Buyer verifies receipt &amp; spend cap</text>
+  <text class="body" x="60" y="620">• Signs V1 sponsored tx (CCD/USDR/EURR)</text>
+  <text class="body" x="60" y="642">• Facilitator co-signs &amp; confirms finality</text>
+
+  <!-- STEP 3B (Right): Fail-Closed Block -->
+  <rect class="card block" x="466" y="516" width="318" height="144" />
+  <text class="step-tag" x="490" y="544">BLOCKED IMMEDIATELY</text>
+  <text class="box-title" x="490" y="572">HTTP 403 Refusal</text>
+  <text class="body" x="490" y="598">• 0 Payment Signatures</text>
+  <text class="body" x="490" y="620">• 0 On-Chain Spend</text>
+  <text class="body" x="490" y="642">• 0 Tool Executions</text>
+
+  <!-- STEP 4 (Bottom Left): Protected Tool Execution -->
+  <rect class="card run" x="36" y="710" width="398" height="138" />
+  <text class="step-tag" x="60" y="738">STEP 4 · PROTECTED EXECUTION</text>
+  <text class="box-title" x="60" y="766">Run Guarded AI Tool (HTTP 200)</text>
+  <text class="body" x="60" y="792">• Re-checks tool schema for last-ms</text>
+  <text class="body" x="60" y="814">  TOCTOU tampering, then returns quote</text>
+
+  <!-- STEP 5 (Bottom Right): Offline Audit Proof Pack -->
+  <rect class="card audit" x="478" y="710" width="306" height="138" />
+  <text class="step-tag" x="502" y="738">STEP 5 · AIR-GAPPED AUDIT</text>
+  <text class="box-title" x="502" y="766">Offline Proof Pack JSON</text>
+  <text class="body" x="502" y="792">• Anyone can verify all 11 hashes</text>
+  <text class="body" x="502" y="814">  with 0 internet access</text>
+</svg>

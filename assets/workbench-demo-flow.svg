@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-label="4-Step Interactive Browser Demo Guide in /workbench">
+  <style>
+    .bg { fill: #f6f5f1; }
+    .card { stroke-width: 2; rx: 12; ry: 12; }
+    .c1 { fill: #eff6ff; stroke: #2563eb; }
+    .c2 { fill: #f0fdf4; stroke: #16a34a; }
+    .c3 { fill: #fef2f2; stroke: #dc2626; }
+    .c4 { fill: #f0fdfa; stroke: #0d9488; }
+    .edge { stroke: #475569; stroke-width: 2.5; fill: none; }
+    .main-title { font: 750 23px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+    .main-sub { font: 600 14.5px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #475569; }
+    .badge { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.07em; }
+    .b1 { fill: #1d4ed8; }
+    .b2 { fill: #15803d; }
+    .b3 { fill: #b91c1c; }
+    .b4 { fill: #0f766e; }
+    .box-title { font: 700 18.5px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+    .body { font: 500 15px ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #1e293b; }
+    .result { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f141b; }
+      .c1 { fill: #172554; stroke: #60a5fa; }
+      .c2 { fill: #052e16; stroke: #4ade80; }
+      .c3 { fill: #450a0a; stroke: #f87171; }
+      .c4 { fill: #042f2e; stroke: #2dd4bf; }
+      .edge { stroke: #94a3b8; }
+      .main-title { fill: #f8fafc; }
+      .main-sub { fill: #cbd5e1; }
+      .b1 { fill: #93c5fd; }
+      .b2 { fill: #86efac; }
+      .b3 { fill: #fca5a5; }
+      .b4 { fill: #5eead4; }
+      .box-title { fill: #f8fafc; }
+      .body { fill: #e2e8f0; }
+      .result { fill: #f8fafc; }
+    }
+  </style>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="820" height="560" rx="14" />
+
+  <text class="main-title" x="36" y="46">Interactive Browser Demo: 4 Steps to Try in /workbench</text>
+  <text class="main-sub" x="36" y="72">Every browser tab runs its own isolated sandbox — safe to click, test, and reset.</text>
+
+  <!-- Connectors behind cards: 1 -> 2, 2 -> 3 (diagonal), 3 -> 4 -->
+  <path class="edge" d="M 388 196 L 432 196" marker-end="url(#arr)" />
+  <path class="edge" d="M 608 292 L 608 312 L 212 312 L 212 332" marker-end="url(#arr)" />
+  <path class="edge" d="M 388 428 L 432 428" marker-end="url(#arr)" />
+
+  <!-- Step 1 (Top Left) -->
+  <rect class="card c1" x="36" y="102" width="352" height="190" />
+  <text class="badge b1" x="60" y="132">STEP 1 · HUMAN APPROVAL (§01)</text>
+  <text class="box-title" x="60" y="160">Grant 3-Minute Permission</text>
+  <text class="body" x="60" y="188">Click "Issue Fresh Human Approval"</text>
+  <text class="body" x="60" y="212">to give the AI agent temporary</text>
+  <text class="body" x="60" y="236">FX quote authority.</text>
+  <text class="result" x="60" y="268">→ Lease Active (+180s)</text>
+
+  <!-- Step 2 (Top Right) -->
+  <rect class="card c2" x="432" y="102" width="352" height="190" />
+  <text class="badge b2" x="456" y="132">STEP 2 · VERIFY &amp; PAY (§01)</text>
+  <text class="box-title" x="456" y="160">Run Protected FX Tool</text>
+  <text class="body" x="456" y="188">Click "Invoke Protected Tool".</text>
+  <text class="body" x="456" y="212">Checks PASS → signs &amp; settles</text>
+  <text class="body" x="456" y="236">via Concordium x402.</text>
+  <text class="result" x="456" y="268">→ HTTP 200 · 1 Sig · 1 Run</text>
+
+  <!-- Step 3 (Bottom Left) -->
+  <rect class="card c3" x="36" y="332" width="352" height="192" />
+  <text class="badge b3" x="60" y="362">STEP 3 · BLOCK ATTACKS (§03 &amp; §05)</text>
+  <text class="box-title" x="60" y="390">Trip Kill-Switch or Overspend</text>
+  <text class="body" x="60" y="418">Trip Kill-Switch, set USDR &gt; cap,</text>
+  <text class="body" x="60" y="442">or run attack presets V01–V12.</text>
+  <text class="body" x="60" y="466">Blocked before wallet signing.</text>
+  <text class="result" x="60" y="498">→ HTTP 403 · 0 Sigs · 0 Spend</text>
+
+  <!-- Step 4 (Bottom Right) -->
+  <rect class="card c4" x="432" y="332" width="352" height="192" />
+  <text class="badge b4" x="456" y="362">STEP 4 · OFFLINE PROOF (§05 CARD 4)</text>
+  <text class="box-title" x="456" y="390">Verify &amp; Tamper-Test Bundle</text>
+  <text class="body" x="456" y="418">Click "Build &amp; Verify Proof Pack",</text>
+  <text class="body" x="456" y="442">download JSON, then click</text>
+  <text class="body" x="456" y="466">"Simulate Tamper Check".</text>
+  <text class="result" x="456" y="498">→ 1-Byte Edit Caught Offline</text>
+</svg>
